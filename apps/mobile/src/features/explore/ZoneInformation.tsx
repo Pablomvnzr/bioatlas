@@ -1,5 +1,6 @@
+import { useTheme, Text } from '../../Theme';
 import React, { useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { zoneDetailsSchema, type Zone } from '@bioatlas/contracts';
 import { apiRequest } from '../../api';
@@ -7,31 +8,31 @@ import ZonePhotos from './ZonePhotos';
 export const zoneSections = {
   photos: {
     title: 'Fotos de la zona',
-    color: '#775B00',
+    color: '#76684F',
     symbol: '📷',
     hint: 'Imágenes y créditos de iNaturalist',
   },
   culture: {
     title: 'Historia y cultura',
-    color: '#93421F',
+    color: '#805E50',
     symbol: '🏛️',
     hint: 'Historia, comunidad y patrimonio',
   },
   trees: {
     title: 'Árboles',
-    color: '#24633E',
+    color: '#526D59',
     symbol: '🌳',
     hint: 'Conoce los árboles del entorno',
   },
   flora: {
     title: 'Flora y hábitats',
-    color: '#714184',
+    color: '#726578',
     symbol: '🌿',
     hint: 'Plantas y ambientes naturales',
   },
   observations: {
     title: 'Avistamientos',
-    color: '#235E87',
+    color: '#536D78',
     symbol: '📍',
     hint: 'Registros y organismos observados',
   },
@@ -48,15 +49,17 @@ function Accordion({
   children: React.ReactNode;
   defaultOpen?: boolean;
 }) {
+  const { colors } = useTheme();
+
   const [open, setOpen] = useState(defaultOpen);
   const appearance = zoneSections[kind];
   return (
     <View
       style={{
-        backgroundColor: '#fff',
+        backgroundColor: colors.surface,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: '#DEE5DA',
+        borderColor: colors.border,
         overflow: 'hidden',
       }}
     >
@@ -82,12 +85,12 @@ function Accordion({
           {appearance.symbol}
         </Text>
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={{ fontWeight: '700', fontSize: 17, color: '#fff' }}>{title}</Text>
-          <Text style={{ fontSize: 12, lineHeight: 17, color: '#fff' }}>
+          <Text style={{ fontWeight: '700', fontSize: 17, color: colors.onAccent }}>{title}</Text>
+          <Text style={{ fontSize: 12, lineHeight: 17, color: colors.onAccent }}>
             {open ? 'Toca para cerrar' : appearance.hint}
           </Text>
         </View>
-        <Text accessible={false} style={{ fontSize: 28, color: '#fff' }}>
+        <Text accessible={false} style={{ fontSize: 28, color: colors.onAccent }}>
           {open ? '−' : '+'}
         </Text>
       </Pressable>
@@ -102,6 +105,8 @@ export default function ZoneInformation({
   zone: Zone;
   initialSection?: ZoneSection;
 }) {
+  const { colors } = useTheme();
+
   const query = useQuery({
     queryKey: ['zone-details', zone.id],
     queryFn: async () => zoneDetailsSchema.parse(await apiRequest(`/v1/zones/${zone.id}/details`)),
@@ -113,7 +118,7 @@ export default function ZoneInformation({
       <View>
         <Text>No pudimos cargar la informacion de esta zona.</Text>
         <Pressable accessibilityRole="button" onPress={() => void query.refetch()}>
-          <Text style={{ padding: 12, color: '#245C50' }}>Reintentar</Text>
+          <Text style={{ padding: 12, color: colors.link }}>Reintentar</Text>
         </Pressable>
       </View>
     );
@@ -130,7 +135,7 @@ export default function ZoneInformation({
   );
   return (
     <View style={{ gap: 12 }}>
-      <Text style={{ fontSize: 20, fontWeight: '700', color: '#173C32' }}>Conoce esta zona</Text>
+      <Text style={{ fontSize: 20, fontWeight: '700', color: colors.text }}>Conoce esta zona</Text>
       <Text>Toca un botón de color para desplegar su información.</Text>
       {initialSection === 'photos' && photosSection}
       {d.guide?.sections
@@ -143,13 +148,13 @@ export default function ZoneInformation({
             title={section.title}
             defaultOpen={initialSection === section.id}
           >
-            <Text style={{ fontSize: 12, color: '#65736A' }}>
+            <Text style={{ fontSize: 12, color: colors.muted }}>
               {section.scope === 'sector'
                 ? 'Información del lugar o sector'
                 : 'Contexto general de Valdivia'}
             </Text>
             <Text style={{ fontWeight: '700', fontSize: 16 }}>{section.heading}</Text>
-            <Text style={{ lineHeight: 23, color: '#203B30' }}>{section.text}</Text>
+            <Text style={{ lineHeight: 23, color: colors.text }}>{section.text}</Text>
             <Text style={{ fontWeight: '600' }}>Fuentes consultadas</Text>
             {section.sources.map((source) => (
               <Pressable
@@ -158,12 +163,12 @@ export default function ZoneInformation({
                 onPress={() => void Linking.openURL(source.url).catch(() => {})}
                 style={{ paddingVertical: 8 }}
               >
-                <Text style={{ color: '#245C50', textDecorationLine: 'underline' }}>
+                <Text style={{ color: colors.link, textDecorationLine: 'underline' }}>
                   {source.title} ↗
                 </Text>
               </Pressable>
             ))}
-            <Text style={{ fontSize: 12, color: '#65736A' }}>
+            <Text style={{ fontSize: 12, color: colors.muted }}>
               Revisado el {d.guide?.reviewedAt}
             </Text>
           </Accordion>
@@ -216,13 +221,15 @@ export default function ZoneInformation({
                   {t.commonName ?? t.scientificName} · {t.count} registros
                 </Text>
                 {!!t.commonName && (
-                  <Text style={{ fontStyle: 'italic', color: '#65736A' }}>{t.scientificName}</Text>
+                  <Text style={{ fontStyle: 'italic', color: colors.muted }}>
+                    {t.scientificName}
+                  </Text>
                 )}
               </View>
             ))}
           </>
         )}
-        <Text style={{ fontSize: 12, color: '#65736A' }}>
+        <Text style={{ fontSize: 12, color: colors.muted }}>
           Resumen de los datos cargados en BioAtlas, no un inventario completo. Más registros no
           significa mayor abundancia. Puede haber coincidencias entre fuentes; estos datos no
           certifican que una especie sea nativa.

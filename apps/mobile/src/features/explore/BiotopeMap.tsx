@@ -1,3 +1,4 @@
+import { useTheme, Text, TextInput, type Colors } from '../../Theme';
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
@@ -6,8 +7,6 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
-  Text,
-  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,7 +29,7 @@ const labels = {
 function Button({
   title,
   onPress,
-  color = '#245C50',
+  color = '#4D6C5E',
   disabled = false,
 }: {
   title: string;
@@ -38,6 +37,9 @@ function Button({
   color?: string;
   disabled?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -58,6 +60,9 @@ function Review({
   review: ZoneReview;
   onSaved: () => Promise<unknown>;
 }) {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   const { session } = useSession(),
     admin = session?.user.role === 'admin';
   const [draft, setDraft] = useState(review),
@@ -152,13 +157,13 @@ function Review({
           <Button
             disabled={saving}
             title="Guardar propuesta"
-            color="#775B00"
+            color={'#76684F'}
             onPress={() => void save('proposed')}
           />
           <Button
             disabled={saving}
             title="Enviar a revisión"
-            color="#235E87"
+            color={'#536D78'}
             onPress={() => void save('in_review')}
           />
           {zone.kind === 'biotope' && draft.status === 'in_review' && (
@@ -177,6 +182,9 @@ function Review({
   );
 }
 export default function BiotopeMap({ zone, onClose }: { zone: Zone; onClose: () => void }) {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   const [selected, setSelected] = useState(zone),
     [showReview, setShowReview] = useState(false),
     [record, setRecord] = useState<string | null>(null);
@@ -275,7 +283,7 @@ export default function BiotopeMap({ zone, onClose }: { zone: Zone; onClose: () 
             {detail.data && (
               <Button
                 title={`Ficha de validación · ${labels[detail.data.review.status]}`}
-                color="#235E87"
+                color={'#536D78'}
                 onPress={() => setShowReview(true)}
               />
             )}
@@ -303,20 +311,21 @@ export default function BiotopeMap({ zone, onClose }: { zone: Zone; onClose: () 
     </SafeAreaView>
   );
 }
-const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#F5F5EE' },
-  panel: { padding: 16, gap: 10 },
-  title: { fontSize: 20, fontWeight: '700', color: '#173C32' },
-  label: { fontWeight: '700', marginBottom: 6 },
-  button: { padding: 13, borderRadius: 10, minHeight: 46 },
-  white: { color: '#fff', fontWeight: '700' },
-  input: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#AAB9AF',
-    borderRadius: 8,
-    padding: 10,
-    color: '#203B30',
-  },
-  check: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-});
+const createStyles = (colors: Colors) =>
+  StyleSheet.create({
+    page: { flex: 1, backgroundColor: colors.background },
+    panel: { padding: 16, gap: 10 },
+    title: { fontSize: 20, fontWeight: '700', color: colors.text },
+    label: { fontWeight: '700', marginBottom: 6 },
+    button: { padding: 13, borderRadius: 10, minHeight: 46 },
+    white: { color: colors.onAccent, fontWeight: '700' },
+    input: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 8,
+      padding: 10,
+      color: colors.text,
+    },
+    check: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  });

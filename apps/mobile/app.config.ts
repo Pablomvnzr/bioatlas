@@ -8,11 +8,16 @@ const config: ExpoConfig = {
   slug: 'bioatlas',
   owner: 'thecharles445',
   extra: { eas: { projectId: 'cd54013c-7066-4e18-a822-f1ce44688b87' } },
-  version: '0.1.2',
+  version: '0.1.3',
+  icon: './assets/bioatlas-icon.png',
   orientation: 'portrait',
-  userInterfaceStyle: 'light',
+  userInterfaceStyle: 'automatic',
   ios: { supportsTablet: true, bundleIdentifier: 'cl.bioatlas.mobile' },
-  android: { package: 'cl.bioatlas.mobile', versionCode: 3 },
+  android: {
+    package: 'cl.bioatlas.mobile',
+    versionCode: 4,
+    adaptiveIcon: { foregroundImage: './assets/bioatlas-adaptive.png', backgroundColor: '#DCE5DA' },
+  },
   plugins: [
     [
       'expo-location',

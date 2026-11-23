@@ -1,5 +1,6 @@
+import { useTheme, Text } from '../../Theme';
 import React, { useState } from 'react';
-import { Image, Linking, Pressable, Text, View } from 'react-native';
+import { Image, Linking, Pressable, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { validateAttachment } from './uploadMedia';
@@ -18,6 +19,8 @@ export default function AttachmentPicker({
   onChange: (asset: ImagePicker.ImagePickerAsset | null) => void;
   disabled: boolean;
 }) {
+  const { colors } = useTheme();
+
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState('');
   const [settings, setSettings] = useState(false);
@@ -58,7 +61,7 @@ export default function AttachmentPicker({
   }
   return (
     <View style={{ gap: 10 }}>
-      <Text style={{ fontWeight: '700', color: '#203B30' }}>
+      <Text style={{ fontWeight: '700', color: colors.text }}>
         Foto o video del avistamiento (opcional)
       </Text>
       <Text>
@@ -74,11 +77,11 @@ export default function AttachmentPicker({
           style={{
             padding: 13,
             borderRadius: 10,
-            backgroundColor: '#E3EEE6',
+            backgroundColor: colors.soft,
             opacity: disabled || opening ? 0.5 : 1,
           }}
         >
-          <Text style={{ color: '#173C32', fontWeight: '700' }}>
+          <Text style={{ color: colors.text, fontWeight: '700' }}>
             {source === 'photo'
               ? 'Tomar foto'
               : source === 'video'

@@ -1,5 +1,6 @@
+import { useTheme, Text, TextInput } from '../../Theme';
 import React, { useState } from 'react';
-import { ActivityIndicator, Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, View } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as ImagePicker from 'expo-image-picker';
 import { uploadMedia } from './uploadMedia';
@@ -17,6 +18,8 @@ function Button({
   onPress: () => void;
   disabled?: boolean;
 }) {
+  const { colors } = useTheme();
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -24,12 +27,12 @@ function Button({
       onPress={onPress}
       style={{
         padding: 12,
-        backgroundColor: '#E3EEE6',
+        backgroundColor: colors.soft,
         borderRadius: 8,
         opacity: disabled ? 0.5 : 1,
       }}
     >
-      <Text style={{ color: '#173C32', fontWeight: '600' }}>{title}</Text>
+      <Text style={{ color: colors.text, fontWeight: '600' }}>{title}</Text>
     </Pressable>
   );
 }
@@ -38,6 +41,8 @@ function Video({ uri, headers }: { uri: string; headers?: Record<string, string>
   return <VideoView player={player} nativeControls style={{ height: 230, width: '100%' }} />;
 }
 function MediaCard({ item, refresh }: { item: Media; refresh: () => Promise<unknown> }) {
+  const { colors } = useTheme();
+
   const { session } = useSession();
   const [uri, setUri] = useState(''),
     [note, setNote] = useState(''),
@@ -59,7 +64,7 @@ function MediaCard({ item, refresh }: { item: Media; refresh: () => Promise<unkn
       ? { Authorization: `Bearer ${session.token}` }
       : undefined;
   return (
-    <View style={{ gap: 10, padding: 12, backgroundColor: '#fff', borderRadius: 10 }}>
+    <View style={{ gap: 10, padding: 12, backgroundColor: colors.surface, borderRadius: 10 }}>
       <Text style={{ fontWeight: '700' }}>{item.title}</Text>
       <Text>
         {item.author} ·{' '}
@@ -99,7 +104,7 @@ function MediaCard({ item, refresh }: { item: Media; refresh: () => Promise<unkn
             placeholder="Motivo de la revisión (mínimo 3 caracteres)"
             value={note}
             onChangeText={setNote}
-            style={{ padding: 12, borderWidth: 1, borderColor: '#ccc' }}
+            style={{ padding: 12, borderWidth: 1, borderColor: colors.border }}
           />
           {(['approved', 'rejected'] as const).map((status) => (
             <Button
@@ -158,6 +163,8 @@ export default function MediaGallery({
   canUpload?: boolean;
   moderation?: boolean;
 }) {
+  const { colors } = useTheme();
+
   const { session } = useSession();
   const client = useQueryClient();
   const [asset, setAsset] = useState<ImagePicker.ImagePickerAsset | null>(null),
@@ -250,7 +257,7 @@ export default function MediaGallery({
                     maxLength={160}
                     value={title}
                     onChangeText={setTitle}
-                    style={{ padding: 12, backgroundColor: '#fff' }}
+                    style={{ padding: 12, backgroundColor: colors.surface }}
                   />
                   <TextInput
                     accessibilityLabel="Descripción del archivo"
@@ -258,7 +265,7 @@ export default function MediaGallery({
                     maxLength={2000}
                     value={description}
                     onChangeText={setDescription}
-                    style={{ padding: 12, backgroundColor: '#fff' }}
+                    style={{ padding: 12, backgroundColor: colors.surface }}
                   />
                   <Button
                     title={busy ? 'Subiendo…' : 'Subir archivo'}
