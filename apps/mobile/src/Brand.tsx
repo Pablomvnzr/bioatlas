@@ -6,9 +6,10 @@ export default function Brand() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
       <Image
-        source={require('../assets/bioatlas-icon.png')}
-        accessibilityLabel="Cisne de cuello negro"
-        style={{ width: 52, height: 52, borderRadius: 14 }}
+        source={require('../assets/bioatlas-coipo.jpg')}
+        accessibilityLabel="Coipo, símbolo de BioAtlas"
+        resizeMode="contain"
+        style={{ width: 56, height: 56, borderRadius: 28 }}
       />
       <Text
         accessibilityRole="header"

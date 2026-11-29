@@ -35,7 +35,7 @@ const zones=L.layerGroup().addTo(map);
 const markers=L.layerGroup().addTo(map); let picked=null;
 window.setAreas=(data)=>{zones.clearLayers();data.items.forEach(zone=>{
  const active=zone.id===data.selected;
- const polygon=L.geoJSON(zone.geometry,{pane:'zones',style:{color:zone.color,weight:active?4:2,fillColor:zone.color,fillOpacity:active?.24:.12,dashArray:zone.kind==='reference_area'?'5 4':undefined}}).addTo(zones);
+ const polygon=L.geoJSON(zone.geometry,{pane:'zones',style:{color:zone.color,weight:active?3:1.75,opacity:active?1:.85,fillColor:zone.color,fillOpacity:active?.18:.09,dashArray:zone.kind==='reference_area'?'5 4':undefined}}).addTo(zones);
  polygon.on('click',()=>send({type:'exploreZone',id:zone.id}));
  const label=document.createElement('span');label.textContent=zone.name+' · Ver información';polygon.bindTooltip(label,{sticky:true});
 });};

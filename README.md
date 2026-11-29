@@ -28,10 +28,10 @@ La aplicación se comunica con el backend mediante HTTPS. El backend valida las 
 
 ## Equipo
 
-| Participante | Rol |
-| --- | --- |
+| Participante      | Rol           |
+| ----------------- | ------------- |
 | Carlos Valenzuela | Product Owner |
-| Pablo Muñoz | Scrum Master |
+| Pablo Muñoz       | Scrum Master  |
 | Gustavo Fernández | Desarrollador |
-| Ricardo Lepin | Desarrollador |
-| Dylan Moraga | Desarrollador |
+| Ricardo Lepin     | Desarrollador |
+| Dylan Moraga      | Desarrollador |
