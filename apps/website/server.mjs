@@ -8,6 +8,7 @@ const files = {
   '/explorar.js': 'explorar.js',
   '/theme.js': 'theme.js',
   '/assets/bioatlas-logo.png': 'assets/bioatlas-logo.png',
+  '/assets/bioatlas-qr.png': 'assets/bioatlas-qr.png',
 };
 for (const name of ['leaflet.js', 'leaflet.css']) {
   files['/leaflet/' + name] = 'leaflet/' + name;
