@@ -1,3 +1,4 @@
+import { useTheme, Text, TextInput, type Colors } from '../../Theme';
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
@@ -8,8 +9,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -38,6 +37,9 @@ function Button({
   onPress: () => void;
   disabled?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -64,6 +66,9 @@ function Field({
   numeric?: boolean;
   multiline?: boolean;
 }) {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   return (
     <View style={{ gap: 5 }}>
       <Text style={s.label}>{label}</Text>
@@ -88,6 +93,9 @@ const statusLabels = {
   rejected: 'No aceptado',
 };
 export default function CommunityScreen() {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   const [mediaReport, setMediaReport] = useState<{ report: Report; own: boolean } | null>(null);
   const [attachment, setAttachment] = useState<ImagePickerAsset | null>(null);
   const [savedReport, setSavedReport] = useState<Report | null>(null);
@@ -231,7 +239,7 @@ export default function CommunityScreen() {
       >
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
           <Text style={s.title}>{session ? 'Comunidad' : 'Tu cuenta'}</Text>
-          <Text style={s.muted}>Comparte lo que observas en los humedales de Valdivia.</Text>
+          <Text style={s.muted}>Comparte la naturaleza que observas en Valdivia.</Text>
           {loading ? (
             <ActivityIndicator />
           ) : !session ? (
@@ -279,7 +287,7 @@ export default function CommunityScreen() {
                     accessibilityState={{ selected: tab === value }}
                     onPress={() => changeTab(value as typeof tab)}
                   >
-                    <Text style={{ color: tab === value ? '#fff' : '#245C50' }}>
+                    <Text style={{ color: tab === value ? colors.onAccent : colors.link }}>
                       {value === 'mine' ? 'Mis registros' : value === 'new' ? 'Avistar' : 'Revisar'}
                     </Text>
                   </Pressable>
@@ -486,35 +494,36 @@ export default function CommunityScreen() {
     </SafeAreaView>
   );
 }
-const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#F5F5EE' },
-  content: { padding: 22, gap: 14, paddingBottom: 36 },
-  title: { fontSize: 30, fontWeight: '800', color: '#173C32' },
-  heading: { fontSize: 18, fontWeight: '700', color: '#203B30' },
-  muted: { fontSize: 13, color: '#65736A', lineHeight: 19 },
-  label: { fontSize: 13, fontWeight: '600', color: '#203B30' },
-  input: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#DEE5DA',
-    borderRadius: 10,
-    padding: 12,
-    color: '#203B30',
-    fontSize: 16,
-  },
-  button: { backgroundColor: '#245C50', padding: 13, borderRadius: 10, alignItems: 'center' },
-  buttonText: { color: '#fff', fontWeight: '700' },
-  link: { color: '#245C50', paddingVertical: 10, fontWeight: '600' },
-  message: {
-    padding: 14,
-    backgroundColor: '#E6ECE2',
-    borderRadius: 10,
-    color: '#173C32',
-    lineHeight: 21,
-  },
-  tabs: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  tab: { padding: 10, borderRadius: 10, backgroundColor: '#E6ECE2' },
-  active: { backgroundColor: '#245C50' },
-  card: { padding: 16, gap: 10, backgroundColor: '#fff', borderRadius: 14 },
-  badge: { color: '#8B641E', fontSize: 12, fontWeight: '700' },
-});
+const createStyles = (colors: Colors) =>
+  StyleSheet.create({
+    page: { flex: 1, backgroundColor: colors.background },
+    content: { padding: 22, gap: 14, paddingBottom: 36 },
+    title: { fontSize: 30, fontWeight: '800', color: colors.text },
+    heading: { fontSize: 18, fontWeight: '700', color: colors.text },
+    muted: { fontSize: 13, color: colors.muted, lineHeight: 19 },
+    label: { fontSize: 13, fontWeight: '600', color: colors.text },
+    input: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 10,
+      padding: 12,
+      color: colors.text,
+      fontSize: 16,
+    },
+    button: { backgroundColor: colors.accent, padding: 13, borderRadius: 10, alignItems: 'center' },
+    buttonText: { color: colors.onAccent, fontWeight: '700' },
+    link: { color: colors.link, paddingVertical: 10, fontWeight: '600' },
+    message: {
+      padding: 14,
+      backgroundColor: colors.soft,
+      borderRadius: 10,
+      color: colors.text,
+      lineHeight: 21,
+    },
+    tabs: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
+    tab: { padding: 10, borderRadius: 10, backgroundColor: colors.soft },
+    active: { backgroundColor: colors.accent },
+    card: { padding: 16, gap: 10, backgroundColor: colors.surface, borderRadius: 14 },
+    badge: { color: colors.ochre, fontSize: 12, fontWeight: '700' },
+  });

@@ -1,3 +1,4 @@
+import { useTheme, Text, TextInput, type Colors } from '../../Theme';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -7,8 +8,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
 } from 'react-native';
 import Map, { initialBounds } from '../../Map';
@@ -19,8 +18,12 @@ import { apiRequest, getObservations } from '../../api';
 import MediaGallery from '../media/MediaGallery';
 import ZoneInformation, { zoneSections, type ZoneSection } from './ZoneInformation';
 import BiotopeMap from './BiotopeMap';
+import Brand from '../../Brand';
 
 export default function ExplorerScreen() {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   const [biotopeMap, setBiotopeMap] = useState(false);
   const [guideSection, setGuideSection] = useState<ZoneSection | undefined>();
   const [region, setRegion] = useState<Bounds>(initialBounds),
@@ -77,10 +80,8 @@ export default function ExplorerScreen() {
   return (
     <SafeAreaView style={s.page}>
       <View style={s.header}>
-        <Text style={s.eyebrow}>HUMEDALES DE VALDIVIA</Text>
-        <Text style={s.title}>
-          BioAtlas<Text style={s.dot}>.</Text>
-        </Text>
+        <Text style={s.eyebrow}>NATURALEZA DE VALDIVIA</Text>
+        <Brand />
         <Text style={s.subtitle}>Conoce la vida que te rodea.</Text>
       </View>
       <View style={s.toolbar}>
@@ -141,7 +142,7 @@ export default function ExplorerScreen() {
                       opacity: pressed ? 0.8 : 1,
                     })}
                   >
-                    <Text style={{ color: '#fff', fontWeight: '700', fontSize: 13 }}>
+                    <Text style={{ color: colors.onAccent, fontWeight: '700', fontSize: 13 }}>
                       {section.symbol} {section.title} +
                     </Text>
                   </Pressable>
@@ -158,7 +159,7 @@ export default function ExplorerScreen() {
                   setFocusBounds(overview);
                 }}
               >
-                <Text style={{ color: '#245C50', fontWeight: '700', paddingVertical: 8 }}>
+                <Text style={{ color: colors.link, fontWeight: '700', paddingVertical: 8 }}>
                   ← Volver al mapa general
                 </Text>
               </Pressable>
@@ -232,7 +233,7 @@ export default function ExplorerScreen() {
           <View style={[s.notice, mode === 'map' && s.mapNotice]}>
             {result.isPending ? (
               <>
-                <ActivityIndicator color="#245C50" />
+                <ActivityIndicator color={colors.link} />
                 <Text style={s.noticeTitle}>Explorando la zona…</Text>
               </>
             ) : result.isError ? (
@@ -282,7 +283,7 @@ export default function ExplorerScreen() {
             <Text style={s.detailTitle}>{zone?.name}</Text>
             <Pressable
               accessibilityRole="button"
-              style={[s.button, { backgroundColor: '#235E87' }]}
+              style={[s.button, { backgroundColor: '#536D78' }]}
               onPress={() => {
                 setZoneDetails(false);
                 setBiotopeMap(true);
@@ -398,59 +399,64 @@ export default function ExplorerScreen() {
     </SafeAreaView>
   );
 }
-const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#F5F5EE' },
-  header: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 18 },
-  eyebrow: { fontSize: 10, fontWeight: '700', letterSpacing: 2, color: '#557667', marginBottom: 6 },
-  title: { fontSize: 38, fontWeight: '800', color: '#173C32', letterSpacing: -1.5 },
-  dot: { color: '#B49240' },
-  subtitle: { fontSize: 14, color: '#65736A', marginTop: 4 },
-  toolbar: { paddingHorizontal: 20, paddingBottom: 16, gap: 12 },
-  search: {
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#DEE5DA',
-    borderRadius: 14,
-    paddingHorizontal: 16,
-    paddingVertical: 13,
-    fontSize: 15,
-    color: '#203B30',
-  },
-  tabs: { flexDirection: 'row', backgroundColor: '#E6ECE2', borderRadius: 10, padding: 4 },
-  tab: { flex: 1, padding: 9, borderRadius: 7, alignItems: 'center' },
-  activeTab: { backgroundColor: '#245C50' },
-  tabText: { color: '#4C6357', fontWeight: '600' },
-  activeText: { color: '#FFF' },
-  content: {
-    flex: 1,
-    overflow: 'hidden',
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
-    backgroundColor: '#E3EBDD',
-  },
-  list: { padding: 16, gap: 10 },
-  card: { backgroundColor: '#FFF', borderRadius: 14, padding: 18, gap: 5 },
-  cardTitle: { fontSize: 17, fontWeight: '700', color: '#203B30' },
-  scientific: { fontSize: 15, fontStyle: 'italic', color: '#65736A' },
-  meta: { fontSize: 12, color: '#65736A', lineHeight: 18 },
-  notice: { margin: 20, padding: 20, backgroundColor: '#FFFFFFF2', borderRadius: 16, gap: 10 },
-  mapNotice: { position: 'absolute', top: 45, left: 0, right: 0 },
-  noticeTitle: { fontWeight: '700', fontSize: 16, color: '#203B30' },
-  button: {
-    backgroundColor: '#245C50',
-    borderRadius: 12,
-    padding: 14,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  buttonText: { color: '#FFF', fontWeight: '700' },
-  footer: { padding: 18, gap: 4 },
-  footerTitle: { fontSize: 14, fontWeight: '700', color: '#203B30' },
-  detail: { padding: 24, gap: 12 },
-  close: { textAlign: 'right', color: '#245C50', fontWeight: '700', paddingBottom: 24 },
-  detailTitle: { fontSize: 29, fontWeight: '800', color: '#173C32' },
-  field: { paddingVertical: 14, borderBottomWidth: 1, borderColor: '#DBE3D7', gap: 6 },
-  label: { fontSize: 12, color: '#65736A' },
-  value: { fontSize: 16, color: '#203B30' },
-  detailNote: { marginTop: 16, fontSize: 12, lineHeight: 19, color: '#65736A' },
-});
+const createStyles = (colors: Colors) =>
+  StyleSheet.create({
+    page: { flex: 1, backgroundColor: colors.background },
+    header: { paddingHorizontal: 24, paddingTop: 16, paddingBottom: 18 },
+    eyebrow: {
+      fontSize: 10,
+      fontWeight: '700',
+      letterSpacing: 2,
+      color: colors.muted,
+      marginBottom: 6,
+    },
+    subtitle: { fontSize: 14, color: colors.muted, marginTop: 4 },
+    toolbar: { paddingHorizontal: 20, paddingBottom: 16, gap: 12 },
+    search: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: 14,
+      paddingHorizontal: 16,
+      paddingVertical: 13,
+      fontSize: 15,
+      color: colors.text,
+    },
+    tabs: { flexDirection: 'row', backgroundColor: colors.soft, borderRadius: 10, padding: 4 },
+    tab: { flex: 1, padding: 9, borderRadius: 7, alignItems: 'center' },
+    activeTab: { backgroundColor: colors.accent },
+    tabText: { color: colors.muted, fontWeight: '600' },
+    activeText: { color: colors.onAccent },
+    content: {
+      flex: 1,
+      overflow: 'hidden',
+      borderTopLeftRadius: 22,
+      borderTopRightRadius: 22,
+      backgroundColor: colors.soft,
+    },
+    list: { padding: 16, gap: 10 },
+    card: { backgroundColor: colors.surface, borderRadius: 14, padding: 18, gap: 5 },
+    cardTitle: { fontSize: 17, fontWeight: '700', color: colors.text },
+    scientific: { fontSize: 15, fontStyle: 'italic', color: colors.muted },
+    meta: { fontSize: 12, color: colors.muted, lineHeight: 18 },
+    notice: { margin: 20, padding: 20, backgroundColor: colors.overlay, borderRadius: 16, gap: 10 },
+    mapNotice: { position: 'absolute', top: 45, left: 0, right: 0 },
+    noticeTitle: { fontWeight: '700', fontSize: 16, color: colors.text },
+    button: {
+      backgroundColor: colors.accent,
+      borderRadius: 12,
+      padding: 14,
+      alignItems: 'center',
+      marginTop: 8,
+    },
+    buttonText: { color: colors.onAccent, fontWeight: '700' },
+    footer: { padding: 18, gap: 4 },
+    footerTitle: { fontSize: 14, fontWeight: '700', color: colors.text },
+    detail: { padding: 24, gap: 12 },
+    close: { textAlign: 'right', color: colors.link, fontWeight: '700', paddingBottom: 24 },
+    detailTitle: { fontSize: 29, fontWeight: '800', color: colors.text },
+    field: { paddingVertical: 14, borderBottomWidth: 1, borderColor: colors.border, gap: 6 },
+    label: { fontSize: 12, color: colors.muted },
+    value: { fontSize: 16, color: colors.text },
+    detailNote: { marginTop: 16, fontSize: 12, lineHeight: 19, color: colors.muted },
+  });

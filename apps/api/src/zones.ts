@@ -4,6 +4,7 @@ import { zoneImportSchema } from '@bioatlas/contracts';
 import { getZoneGuide } from './zone-guide.ts';
 import { registerZonePhotos } from './zone-photos.ts';
 import { registerBiotopes } from './biotopes.ts';
+import { zoneDisplayColor } from './zone-colors.ts';
 
 export async function importZones(input: unknown, db: Pick<PoolClient, 'query'>) {
   const data = zoneImportSchema.parse(input);
@@ -65,6 +66,12 @@ export function registerZones(app: FastifyInstance, pool: Pool) {
       json_build_object('west',ST_XMin(z.boundary),'south',ST_YMin(z.boundary),'east',ST_XMax(z.boundary),'north',ST_YMax(z.boundary)) AS bounds,
       (SELECT count(*)::int FROM observations o WHERE ST_Covers(z.boundary,o.location)) AS "observationCount"
       FROM zones z ORDER BY CASE WHEN kind='macrozone' THEN 0 ELSE 1 END,name LIMIT 201`);
-    return { items: result.rows.slice(0, 200), hasMore: result.rows.length > 200 };
+    return {
+      items: result.rows.slice(0, 200).map((zone) => ({
+        ...zone,
+        color: zoneDisplayColor(zone.color, zone.kind),
+      })),
+      hasMore: result.rows.length > 200,
+    };
   });
 }

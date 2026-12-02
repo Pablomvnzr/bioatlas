@@ -8,11 +8,15 @@ const config: ExpoConfig = {
   slug: 'bioatlas',
   owner: 'thecharles445',
   extra: { eas: { projectId: 'cd54013c-7066-4e18-a822-f1ce44688b87' } },
-  version: '0.1.2',
+  version: '0.1.4',
+  icon: './assets/bioatlas-coipo.jpg',
   orientation: 'portrait',
-  userInterfaceStyle: 'light',
+  userInterfaceStyle: 'automatic',
   ios: { supportsTablet: true, bundleIdentifier: 'cl.bioatlas.mobile' },
-  android: { package: 'cl.bioatlas.mobile', versionCode: 3 },
+  android: {
+    package: 'cl.bioatlas.mobile',
+    versionCode: 5,
+  },
   plugins: [
     [
       'expo-location',

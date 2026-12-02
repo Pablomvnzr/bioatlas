@@ -1,3 +1,4 @@
+import { useTheme, Text } from '../../Theme';
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
@@ -6,7 +7,6 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  Text,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,13 +14,15 @@ import { useQuery } from '@tanstack/react-query';
 import { zonePhotosSchema, type ZonePhoto } from '@bioatlas/contracts';
 import { apiBase, apiRequest } from '../../api';
 function Photo({ item, large = false }: { item: ZonePhoto; large?: boolean }) {
+  const { colors } = useTheme();
+
   const [failed, setFailed] = useState(false),
     [attempt, setAttempt] = useState(0);
   return (
     <View
       style={{
         height: large ? 380 : 190,
-        backgroundColor: '#E6ECE2',
+        backgroundColor: colors.soft,
         justifyContent: 'center',
         borderRadius: 10,
         overflow: 'hidden',
@@ -53,10 +55,12 @@ function Photo({ item, large = false }: { item: ZonePhoto; large?: boolean }) {
   );
 }
 function Credits({ item }: { item: ZonePhoto }) {
+  const { colors } = useTheme();
+
   return (
     <View style={{ gap: 6 }}>
-      <Text style={{ fontSize: 12, color: '#53665A' }}>{item.attribution}</Text>
-      <Text style={{ fontSize: 12, color: '#53665A' }}>
+      <Text style={{ fontSize: 12, color: colors.muted }}>{item.attribution}</Text>
+      <Text style={{ fontSize: 12, color: colors.muted }}>
         Licencia: {item.license.toUpperCase()}
         {item.license.includes('-nc') ? ' · Uso no comercial' : ''}
       </Text>
@@ -66,12 +70,14 @@ function Credits({ item }: { item: ZonePhoto }) {
           void Linking.openURL(`https://www.inaturalist.org/photos/${item.photoId}`).catch(() => {})
         }
       >
-        <Text style={{ color: '#245C50', paddingVertical: 6 }}>Créditos y foto original ↗</Text>
+        <Text style={{ color: colors.link, paddingVertical: 6 }}>Créditos y foto original ↗</Text>
       </Pressable>
     </View>
   );
 }
 export default function ZonePhotos({ zoneId }: { zoneId: string }) {
+  const { colors } = useTheme();
+
   const [group, setGroup] = useState('all'),
     [offset, setOffset] = useState(0),
     [selected, setSelected] = useState<ZonePhoto | null>(null);
@@ -85,7 +91,7 @@ export default function ZonePhotos({ zoneId }: { zoneId: string }) {
   });
   return (
     <View style={{ gap: 12 }}>
-      <Text style={{ fontSize: 20, fontWeight: '700', color: '#173C32' }}>
+      <Text style={{ fontSize: 20, fontWeight: '700', color: colors.text }}>
         Fotos de avistamientos en esta zona
       </Text>
       <Text>
@@ -110,10 +116,12 @@ export default function ZonePhotos({ zoneId }: { zoneId: string }) {
             style={{
               padding: 12,
               borderRadius: 9,
-              backgroundColor: group === value ? '#245C50' : '#E6ECE2',
+              backgroundColor: group === value ? colors.accent : colors.soft,
             }}
           >
-            <Text style={{ color: group === value ? '#fff' : '#203B30', fontWeight: '600' }}>
+            <Text
+              style={{ color: group === value ? colors.onAccent : colors.text, fontWeight: '600' }}
+            >
               {label}
             </Text>
           </Pressable>
@@ -142,7 +150,7 @@ export default function ZonePhotos({ zoneId }: { zoneId: string }) {
                   width: 260,
                   padding: 12,
                   gap: 8,
-                  backgroundColor: '#fff',
+                  backgroundColor: colors.surface,
                   borderRadius: 12,
                 }}
               >
@@ -166,12 +174,12 @@ export default function ZonePhotos({ zoneId }: { zoneId: string }) {
                 accessibilityRole="button"
                 onPress={() => setOffset((o) => Math.max(0, o - 12))}
               >
-                <Text style={{ padding: 12, color: '#245C50' }}>← Anteriores</Text>
+                <Text style={{ padding: 12, color: colors.link }}>← Anteriores</Text>
               </Pressable>
             )}
             {query.data.hasMore && (
               <Pressable accessibilityRole="button" onPress={() => setOffset((o) => o + 12)}>
-                <Text style={{ padding: 12, color: '#245C50' }}>Más fotos →</Text>
+                <Text style={{ padding: 12, color: colors.link }}>Más fotos →</Text>
               </Pressable>
             )}
           </View>
@@ -182,10 +190,10 @@ export default function ZonePhotos({ zoneId }: { zoneId: string }) {
         animationType="slide"
         onRequestClose={() => setSelected(null)}
       >
-        <SafeAreaView style={{ flex: 1, backgroundColor: '#F5F5EE' }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
           <ScrollView contentContainerStyle={{ padding: 20, gap: 16 }}>
             <Pressable accessibilityRole="button" onPress={() => setSelected(null)}>
-              <Text style={{ paddingVertical: 12, color: '#245C50', fontWeight: '700' }}>
+              <Text style={{ paddingVertical: 12, color: colors.link, fontWeight: '700' }}>
                 ← Volver a la zona
               </Text>
             </Pressable>
@@ -201,7 +209,9 @@ export default function ZonePhotos({ zoneId }: { zoneId: string }) {
                   accessibilityRole="link"
                   onPress={() => void Linking.openURL(selected.sourceUrl).catch(() => {})}
                 >
-                  <Text style={{ padding: 12, color: '#245C50' }}>Ver avistamiento original ↗</Text>
+                  <Text style={{ padding: 12, color: colors.link }}>
+                    Ver avistamiento original ↗
+                  </Text>
                 </Pressable>
               </>
             )}

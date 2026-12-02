@@ -1,9 +1,11 @@
+import { useTheme, Text, type Colors } from './Theme';
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
 import * as Location from 'expo-location';
 import { WebView } from 'react-native-webview';
 import { boundsSchema, type Bounds, type Observation, type Zone } from '@bioatlas/contracts';
 import { apiBase } from './api';
+import { mapAppearanceScript } from './mapAppearance';
 
 export const initialBounds: Bounds = {
   west: -73.3159,
@@ -35,7 +37,11 @@ export default function Map({
   onExploreZone?: (id: string) => void;
   focusBounds?: Bounds;
 }) {
+  const { colors } = useTheme();
+  const s = createStyles(colors);
+
   const ref = useRef<WebView>(null);
+  const { dark } = useTheme();
   const startBounds = useRef(bounds);
   const [ready, setReady] = useState(false),
     [loaded, setLoaded] = useState(false),
@@ -111,6 +117,9 @@ export default function Map({
       `window.${fn}(${JSON.stringify(value).replace(/</g, '\\u003c')});true;`,
     );
   useEffect(() => {
+    if (ready) ref.current?.injectJavaScript(mapAppearanceScript(dark));
+  }, [ready, dark]);
+  useEffect(() => {
     if (ready) inject('setRecords', items);
   }, [ready, items]);
   useEffect(() => {
@@ -145,7 +154,8 @@ export default function Map({
         key={attempt}
         ref={ref}
         source={{ uri: url }}
-        style={{ flex: 1 }}
+        style={{ flex: 1, backgroundColor: colors.background }}
+        injectedJavaScript={mapAppearanceScript(dark)}
         javaScriptEnabled
         webviewDebuggingEnabled={__DEV__}
         cacheEnabled
@@ -222,26 +232,27 @@ export default function Map({
     </View>
   );
 }
-const s = StyleSheet.create({
-  gps: {
-    position: 'absolute',
-    right: 12,
-    bottom: 30,
-    backgroundColor: '#245C50',
-    paddingHorizontal: 16,
-    paddingVertical: 13,
-    borderRadius: 24,
-    elevation: 4,
-  },
-  gpsText: { color: '#fff', fontWeight: '700' },
-  notice: {
-    position: 'absolute',
-    top: 12,
-    left: 50,
-    right: 12,
-    padding: 12,
-    backgroundColor: '#fff',
-    borderRadius: 10,
-  },
-  retry: { color: '#245C50', fontWeight: '700', paddingTop: 8 },
-});
+const createStyles = (colors: Colors) =>
+  StyleSheet.create({
+    gps: {
+      position: 'absolute',
+      right: 12,
+      bottom: 30,
+      backgroundColor: colors.accent,
+      paddingHorizontal: 16,
+      paddingVertical: 13,
+      borderRadius: 24,
+      elevation: 4,
+    },
+    gpsText: { color: colors.onAccent, fontWeight: '700' },
+    notice: {
+      position: 'absolute',
+      top: 12,
+      left: 50,
+      right: 12,
+      padding: 12,
+      backgroundColor: colors.surface,
+      borderRadius: 10,
+    },
+    retry: { color: colors.link, fontWeight: '700', paddingTop: 8 },
+  });
