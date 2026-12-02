@@ -51,6 +51,10 @@ input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 [data-theme="dark"] .leaflet-interactive { stroke: var(--accent); fill: var(--accent); }
 
 .download .browser-note { margin-top: 28px; }
-.download-qr { margin: 0; align-self: center; justify-self: center; text-align: center; max-width: 100%; }
-.download-qr img { display: block; width: 280px; max-width: 100%; height: auto; background: #fff; }
+.download-qrs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-self: center; }
+.download-qr { margin: 0; text-align: center; min-width: 0; }
+.download-qr img { display: block; width: 100%; max-width: 280px; height: auto; background: #fff; margin: auto; }
 .download-qr figcaption { margin-top: 16px; color: var(--body-muted); font-size: 14px; }
+
+.download { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; }
+@media (max-width: 760px) { .download { grid-template-columns: 1fr; gap: 35px; } .download-qrs { gap: 16px; } }
