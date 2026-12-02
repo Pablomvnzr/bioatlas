@@ -7,7 +7,7 @@ const files = {
   '/explorar.html': 'explorar.html',
   '/explorar.js': 'explorar.js',
   '/theme.js': 'theme.js',
-  '/assets/bioatlas-owl.png': 'assets/bioatlas-owl.png',
+  '/assets/bioatlas-logo.png': 'assets/bioatlas-logo.png',
 };
 for (const name of ['leaflet.js', 'leaflet.css']) {
   files['/leaflet/' + name] = 'leaflet/' + name;
